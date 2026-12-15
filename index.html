@@ -291,6 +291,19 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
 @media (max-width:980px){.ins-grid{grid-template-columns:1fr 1fr}.ins-cols{grid-template-columns:1fr}.calmeta{min-width:96px}.v6orb{width:80px}}
 @media (max-width:980px){.bottomnav{grid-template-columns:repeat(7,1fr)!important}.bottomnav button{font-size:9.5px!important;min-width:0;overflow:hidden}}
 @media (max-width:700px){.day .ev{display:none}.day .cnt{font-size:9px}.calrow{flex-wrap:wrap}.calmeta{flex-direction:row;align-items:center;min-width:0;width:100%;justify-content:flex-start;padding-left:30px}}
+
+/* AstroTracker v7: restrained elements + modality, clean chart overview */
+.v7landing{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.v7landing h3{margin:3px 0;font-size:23px}.v7landing p{margin:2px 0;color:var(--ink2)}
+.v7choose{outline:2px solid #6D28D9;outline-offset:1px}
+.v7overview{padding:8px 10px 18px;max-width:100%;overflow-wrap:anywhere}.v7overview h3{font-size:23px;margin:4px 0 8px}.v7overview h4{margin:14px 0 8px}
+.v7summarygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.v7tile{padding:11px;background:#F7F8FA;border:1px solid var(--line);border-radius:12px;min-width:0}.v7tile>span,.v7tile small{display:block;font-size:11px;color:var(--ink2)}.v7tile b{display:block;font-size:14px;margin:5px 0}.v7elements{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:11px}.v7elements>span{display:inline-flex;align-items:center;gap:4px}.v7elements i{width:8px;height:8px;border-radius:50%;background:var(--e)}
+.v7insight{margin:12px 0;padding:12px 14px;border-radius:12px;background:#F0F5FF;border-left:3px solid #4266AA}.v7insight p{font-size:13px;line-height:1.55;margin:5px 0 0}
+.v7two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v7contact{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin:6px 0;background:white}.v7contact:hover{background:#F7F8FC;border-color:#BBC9E3}.v7aspecttop{display:flex;gap:6px;align-items:center;font-size:12px}.v7aspecttop b{flex:1}.v7aspecttop .mono{white-space:nowrap;color:var(--mute)}.v7aspectdesc{display:block;font-size:11.5px;line-height:1.45;color:var(--ink2);margin-top:4px}
+.v7phase{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;padding:7px 9px;background:#F2F6FD;border-radius:8px;font-size:11px;color:#315C93;max-width:100%}.v7phase strong{white-space:nowrap}.v7phase span{color:var(--ink2)}.v7track{height:5px;background:#DDE4F0;border-radius:4px;overflow:hidden;width:70px;flex:none}.v7track i{display:block;height:100%;border-radius:4px}
+.v7sign,.v7signchip{display:inline-flex;gap:7px;align-items:center;background:var(--signbg)!important;color:var(--sign)!important;border:1px solid var(--sign)!important;border-radius:12px;padding:5px 9px}.v7sign small,.v7signchip small{font-size:10px;opacity:.85}
+.v7toggle{display:flex;align-items:center;gap:9px;padding:12px 8px;font-size:13px;font-weight:600;color:var(--ink2)}
+#listBody .row .v7phase{margin-left:auto;max-width:210px}
+@media(max-width:800px){.v7summarygrid{grid-template-columns:1fr}.v7two{grid-template-columns:1fr}.v7landing{flex-wrap:wrap}#listBody .row .v7phase{max-width:160px}}
 </style>
 </head>
 <body><div id="shareFallback" style="position:relative;z-index:5;margin:12px auto;padding:14px 18px;max-width:900px;background:#fff7e7;color:#352b26;border:1px solid #ddcda8;border-radius:14px;font:15px system-ui"><strong>AstroTracker · Loading your charts</strong><p style="margin:5px 0">WhatsApp previews may block interactive HTML. Save this file to Files and open it in Safari or Chrome. If the app cannot start, this guidance remains visible.</p></div>
@@ -298,7 +311,7 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
 <div class="app">
   <header class="top">
     <div class="toprow">
-      <div class="brand"><i></i>AstroTracker <span class="muted tiny" style="font-weight:600">v6.0</span></div>
+      <div class="brand"><i></i>AstroTracker <span class="muted tiny" style="font-weight:600">v7.0</span></div>
       <div class="devsw" id="devsw" title="Preview on a device"><button data-dev="desk" class="on">🖥 Desktop</button><button data-dev="iphone">📱 iPhone</button><button data-dev="ipad">iPad</button><button data-dev="ipadl">iPad ⟲</button></div>
       <div class="who">
         <button class="chip" id="chipA" title="Change person A"><b style="background:var(--A)">●</b><span id="nameA">—</span></button>
@@ -703,7 +716,7 @@ const SAMPLE_BIRTH_RECORDS = [
 ];
 const DEFAULT_BIRTH_RECORDS = [...COMPILED_BIRTH_RECORDS, ...SAMPLE_BIRTH_RECORDS];
 const DEFAULT_PERSON_A = COMPILED_BIRTH_RECORDS.find(r => r.name === 'Ricardo Gonçalves').id;
-const DEFAULT_PERSON_B = 'rec_elena';
+const DEFAULT_PERSON_B = null;
 const DEFAULT_RECORD_IDS = new Set(DEFAULT_BIRTH_RECORDS.map(r => r.id));
 // Country → IANA zone fallback for CSV rows without a TimeZone column (single-zone countries only).
 const COUNTRY_TZ = {
@@ -1117,6 +1130,7 @@ let asteroidCatalog = JSON.parse(JSON.stringify(DEFAULT_ASTEROIDS));
 let birthRecords = JSON.parse(JSON.stringify(DEFAULT_BIRTH_RECORDS));
 let deletedBirthIds=new Set();
 let hiddenBodies=new Set(['snode']);
+let v7PlanetLinesOnly = true;
 const VIS_KEY='astrotracker_visibility_v43';
 const VIS_IDS=['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto','nnode','snode','chiron','asc','mc','dsc','ic'];
 function isVisible(id){return !hiddenBodies.has(id)}
@@ -1725,7 +1739,7 @@ function computeAspects(inner, outer, angles) {
   }
   const minorPt = id => !['sun','moon','mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto','asc','mc'].includes(id);
   const w = x => x.orb + (minorPt(x.a.id) ? 2.5 : 0) + (minorPt(x.b.id) ? 2.5 : 0) + (MINOR.has(x.code) ? 1.5 : 0);
-  return res.sort((x, y) => w(x) - w(y));
+  return res.filter(a => !v7PlanetLinesOnly || (PLANET_KEYS.has(a.a.id) && PLANET_KEYS.has(a.b.id))).sort((x, y) => w(x) - w(y));
 }
 
 // ---------- Wheel ----------
@@ -1777,7 +1791,7 @@ function renderWheel() {
     const c = P(178, angOf(i * 30 + 15, asc));
     const g = el('g', { transform: `translate(${c.x},${c.y}) scale(1.15)` });
     g.appendChild(el('title', {}, s.name));
-    g.appendChild(el('path', { d: s.path, fill: 'none', stroke: ctr ? '#6D28D9' : '#4B5563', 'stroke-width': 1.1, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    g.appendChild(el('path', { d: s.path, fill: 'none', stroke: v7SignMeta(s.code).el.color, 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
     z.appendChild(g);
     for (let d = 5; d < 30; d += 5) { const t = angOf(i * 30 + d, asc), q1 = P(164, t), q2 = P(164 - (d % 10 ? 2.5 : 4.5), t); z.appendChild(el('line', { x1: q1.x, y1: q1.y, x2: q2.x, y2: q2.y, stroke: 'rgba(17,18,21,.12)', 'stroke-width': .7 })); }
   });
@@ -2096,11 +2110,11 @@ function renderList() {
   }
 }
 function renderChart(resetSel = false) {
-  if (resetSel) state.sel = null;
+  if (resetSel) { state.sel = null; state.list = 'overview'; }
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === state.mode));
   const A = getPersonA(), B = getPersonB();
   const titles = {
-    natal: ['Natal chart', A.name, `${A.date} ${A.time} · ${A.city}`],
+    natal: ['Natal chart', A.name, `${A.date} ${A.time} · ${A.id===DEFAULT_PERSON_A ? 'birthplace private' : A.city}`],
     transit: ['Transits — the sky now vs. birth chart', `${getTransitSubject().name} + today's sky`, 'Inner ring: birth chart · Outer ring: planets at the date in the time bar'],
     synastry: ['Synastry — how two charts interact', `${A.name} & ${B.name}`, 'Inner ring (●): ' + A.name + ' · Outer ring (■): ' + B.name],
     composite: ['Composite — the relationship as its own chart', `${A.name} + ${B.name}`, 'Midpoints of both charts'],
@@ -2487,7 +2501,7 @@ function renderProfilesDirectory() {
   const q = ($('pSearch').value || '').trim().toLowerCase(), src = $('pSource').value;
   const list = birthRecords.filter(r => (src === 'all' || r.source === src) && (!q || r.name.toLowerCase().includes(q) || (r.aka || []).some(a => a.toLowerCase().includes(q)) || (r.city || '').toLowerCase().includes(q) || r.date.includes(q))).sort(byName);
   $('pCount').textContent = `${birthRecords.length} people · showing ${list.length}`;
-  $('pList').innerHTML = list.map(r => `<div class="prow"><div style="min-width:0"><b>${escapeHTML(r.name)}</b>${r.aka && r.aka.length ? ` <span class="tiny muted">aka ${escapeHTML(r.aka.join(', '))}</span>` : ''}<div class="tiny ink2 mono">${escapeHTML(r.date)} · ${escapeHTML(r.time)} · ${escapeHTML(r.city)} · ${escapeHTML(r.source)}</div>${r.note ? `<div class="tiny" style="color:#B45309">⚠ ${escapeHTML(r.note)}</div>` : ''}</div>
+  $('pList').innerHTML = list.map(r => `<div class="prow"><div style="min-width:0"><b>${escapeHTML(r.name)}</b>${r.aka && r.aka.length ? ` <span class="tiny muted">aka ${escapeHTML(r.aka.join(', '))}</span>` : ''}<div class="tiny ink2 mono">${escapeHTML(r.date)} · ${escapeHTML(r.time)} · ${r.id===DEFAULT_PERSON_A ? 'birthplace private' : escapeHTML(r.city)} · ${escapeHTML(r.source)}</div>${r.note ? `<div class="tiny" style="color:#B45309">⚠ ${escapeHTML(r.note)}</div>` : ''}</div>
     <div style="display:flex;gap:6px"><button class="ab a${r.id === state.personAId ? ' on' : ''}" data-a="${r.id}">● A</button><button class="ab b${r.id === state.personBId ? ' on' : ''}" data-b="${r.id}">■ B</button><button class="ab" data-del="${r.id}" title="Delete person">✕</button></div></div>`).join('') || '<div class="prow muted">No matches.</div>';
   $('pList').querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => setPerson('a', b.dataset.a)));
   $('pList').querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => setPerson('b', b.dataset.b)));
@@ -2504,7 +2518,7 @@ function setPerson(slot, id) {
   clearCaches(); eventCache.clear(); saveBirths(); state.sel = null; refreshPeople();
   if (state.tab === 'people') renderProfilesDirectory();
 }
-function refreshPeople() { $('nameA').textContent = getPersonA().name; $('nameB').textContent = getPersonB().name; }
+function refreshPeople() { $('nameA').textContent = getPersonA().name; $('nameB').textContent = state.personBId ? getPersonB().name : 'Choose person B'; }
 function onAdd(e) {
   e.preventDefault();
   const fail = t => { $('fMsg').innerHTML = `<span style="color:#B91C1C;font-weight:600">${escapeHTML(t)}</span>`; };
@@ -2534,6 +2548,9 @@ function renderSettings() { renderVisibility();
   $('sHouse').innerHTML = HOUSE_NAMES.map((h, i) => `<option value="${i}"${i === state.houseIdx ? ' selected' : ''}>${h}</option>`).join('');
   $('sOrb').value = state.orb; $('sOrbLbl').textContent = state.orb + '°'; $('sMinor').checked = state.minors; $('sRec').checked = state.orbMode === 'rec'; renderLots();
   renderAsteroidCatalog();
+  if (!$('v7PointLines')) { const box=$('visibilityList');box?.insertAdjacentHTML('beforebegin', '<label class="v7toggle"><input type="checkbox" id="v7PointLines"> Include aspect lines to angles, nodes and other points (more detail)</label>'); }
+  $('v7PointLines').checked = !v7PlanetLinesOnly;
+  $('v7PointLines').onchange = e => { v7PlanetLinesOnly = !e.target.checked; storageSet('astrotracker_v7_pointlines', e.target.checked); clearCaches(); eventCache.clear(); if(state.tab==='chart')renderChart(true); };
 }
 
 // ---------- Onboarding (first-run journey) ----------
@@ -3184,7 +3201,7 @@ function render(resetSel) {
 }
 function bind() {
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => goTab(b.dataset.tab)));
-  document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.mode; saveSettings(); render(true); }));
+  document.querySelectorAll('#modes button').forEach(b => b.addEventListener('click', () => { if (['synastry','composite','comp_transit'].includes(b.dataset.mode) && !state.personBId) { showOnboarding('b'); return; } state.mode = b.dataset.mode; saveSettings(); render(true); }));
   document.querySelectorAll('[data-list]').forEach(b => b.addEventListener('click', () => { state.list = b.dataset.list; renderList(); }));
   $('chipA').onclick = () => showOnboarding('a'); $('chipB').onclick = () => showOnboarding('b');
   $('wheel').addEventListener('click', () => { state.sel = null; state.openCluster = null; renderChart(false); });
@@ -4028,8 +4045,109 @@ function skInsights(all) {
   <p class="tiny muted" style="margin:8px 0 0">Percentages = share of the top (or bottom) quarter of pairs where that contact appears. A pattern in this group, not a rule.</p>`;
 }
 
+// v7 refinements: interpretation-first overviews, decluttered charts, transit phase and sign language.
+const V7_VERSION_KEY = 'astrotracker_v7_person_defaults';
+const V7_ELEMENTS = {fire:{color:'#BD5C38',bg:'#FFF1E9',name:'Fire'},earth:{color:'#547E4C',bg:'#EDF6E9',name:'Earth'},air:{color:'#367DAD',bg:'#EAF5FC',name:'Air'},water:{color:'#765DA5',bg:'#F1ECFA',name:'Water'}};
+const V7_MODES = ['Cardinal','Fixed','Mutable'];
+const V7_MOD_TAG = ['◆','■','◇'];
+function v7SignMeta(code) { const i=ZODIAC_SIGNS.findIndex(s=>s.code===code);const z=ZODIAC_SIGNS[i];return {z,el:V7_ELEMENTS[String(z?.element||'').toLowerCase()]||V7_ELEMENTS.earth,mod:V7_MODES[i%3],mark:V7_MOD_TAG[i%3]}; }
+function v7SignPill(code) { const x=v7SignMeta(code);return `<span class="v7sign" style="--sign:${x.el.color};--signbg:${x.el.bg}"><b>${escapeHTML(x.z.name)}</b><small>${x.el.name} · ${x.mark} ${x.mod}</small></span>`; }
+function v7CoreAspect(a){return PLANET_KEYS.has(a.a.id)&&PLANET_KEYS.has(a.b.id);}
+function v7Phase(a) {
+ if(!a || !a.a || !a.b) return null;
+ const outer=a.a.ring==='outer'?a.a:a.b.ring==='outer'?a.b:null;
+ const inner=outer===a.a?a.b:a.a;
+ if(!outer||!CAL_PLANETS.includes(outer.id))return null;
+ const ms=getActiveTransitDate().getTime(),h=6*3600000;
+ const at=t=>{const lon=computeLongitudeAtJD(outer.id,msToJD(t));let sep=Math.abs(shortestArcDiff(lon,inner.lon));return Math.abs(sep-a.def.angle);};
+ const o=at(ms),before=at(ms-h),after=at(ms+h),delta=after-before;
+ return {orb:o,applying:delta<-.0001,exact:o<.05,rate:Math.abs(delta)*2,rx:shortestArcDiff(computeLongitudeAtJD(outer.id,msToJD(ms)),computeLongitudeAtJD(outer.id,msToJD(ms+h)))<0};
+}
+function v7PhaseHTML(a){const p=v7Phase(a);if(!p)return '';return `<div class="v7phase"><strong>${p.exact?'● Exact':p.applying?'↗ Applying':'↘ Separating'}</strong><span>${p.orb.toFixed(2)}° from exact ${p.applying?'· building':'· fading'}${p.rx?' · ℞ retrograde':''}</span><div class="v7track"><i style="width:${Math.max(2,100-Math.min(100,p.orb/(REC_ORB[a.code]||6)*100))}%;background:${a.def.color}"></i></div></div>`;}
+function v7Overview() {
+ const ctx=CTX;if(!ctx)return '<p class="muted">Chart not ready.</p>';
+ const mode=state.mode, comp=mode==='composite',trans=mode==='transit'||mode==='comp_transit',relationship=['synastry','composite','comp_transit'].includes(mode);
+ const a=getPersonA(), b=getPersonB();
+ const inner=ctx.inner.filter(x=>PLANET_KEYS.has(x.id)), outer=ctx.outer.filter(x=>PLANET_KEYS.has(x.id));
+ const focus=ctx.aspects.filter(v7CoreAspect).filter(x=>state.fam[x.family]).slice().sort((x,y)=>x.orb-y.orb);
+ const sorted=focus.slice(0,7);
+ const count={fire:0,earth:0,air:0,water:0},quality={Cardinal:0,Fixed:0,Mutable:0};
+ inner.forEach(p=>{const m=v7SignMeta(getSignObj(p.lon).code);count[m.el.name.toLowerCase()]++;quality[m.mod]++;});
+ const elems=Object.entries(count).sort((a,b)=>b[1]-a[1]);const dom=elems[0], qual=Object.entries(quality).sort((a,b)=>b[1]-a[1])[0];
+ const theme=dom[0]==='fire'?'initiative, courage and creative expression':dom[0]==='earth'?'practical progress, consistency and tangible results':dom[0]==='air'?'ideas, dialogue and perspective':'feelings, intuition and connection';
+ const qtext=qual[0]==='Cardinal'?'You tend to start things and set change in motion.':qual[0]==='Fixed'?'You bring persistence and can hold a direction through difficulty.':'You adapt, connect ideas and respond to changing circumstances.';
+ const heads={natal:'Your natal signature',transit:'Your current transit weather',synastry:'How these two charts connect',composite:'The relationship’s shared identity',comp_transit:'What is active for this relationship'};
+ const desc=trans?'This view prioritises the strongest planet-to-planet transits and shows whether they are building or fading.':relationship?'These are symbolic patterns in the relationship chart, not a prediction of compatibility.':'This is a synthesis of the planets, their elements, modalities and closest aspects, not a single placement.';
+ const fmt=a=>`${escapeHTML(pointInfo(a.a.id).name)} ${escapeHTML(a.def.name.toLowerCase())} ${escapeHTML(pointInfo(a.b.id).name)}`;
+ const primary=sorted[0];const moon=inner.find(x=>x.id==='moon'),sun=inner.find(x=>x.id==='sun'),asc=ctx.angles.ascLon;
+ const identity=[sun,moon].filter(Boolean).map(x=>`${pointInfo(x.id).name} in ${getSignObj(x.lon).name}`);
+ const wins=sorted.filter(x=>x.family==='flow').slice(0,2),pressure=sorted.filter(x=>x.family==='tension'||x.family==='adjust').slice(0,2);
+ const explain=x=>{const kb=trans?taspFor(x.a.ring==='outer'?x.a.id:x.b.id,x.code,x.a.ring==='outer'?x.b.id:x.a.id):comp?caspFor(x.a.id,x.b.id,x.code):mode==='synastry'?saspFor(x.a.id,x.b.id,x.code):naspFor(x.a.id,x.b.id,x.code);return kb?String(kb.m||'').split(/(?<=[.!?])\s+/).slice(0,2).join(' '):x.def.plain||'';};
+ const aspectCard=x=>`<button type="button" class="v7contact" data-v7key="${escapeHTML(x.key)}"><span class="v7aspecttop">${aspSym(x.code,x.def.color,16)} <b>${fmt(x)}</b><span class="mono">${x.orb.toFixed(2)}°</span></span><span class="v7aspectdesc">${escapeHTML(explain(x))}</span>${trans?v7PhaseHTML(x):''}</button>`;
+ return `<section class="v7overview"><div class="kicker">Astrology-aware overview · ${escapeHTML(mode.replace('_',' '))}</div><h3 class="serif">${heads[mode]}</h3><p class="small ink2">${desc}</p>
+ <div class="v7summarygrid"><div class="v7tile"><span>Focus</span><b>${trans?`${sorted.length} closest planetary contacts`:identity.join(' · ')||'Planetary patterns'}</b><small>${trans?'Applying and separating are tracked at the selected time.':'Sun and Moon anchor the interpretation.'}</small></div>
+ <div class="v7tile"><span>Element emphasis</span><b>${V7_ELEMENTS[dom[0]].name} · ${dom[1]} planets</b><small>${theme}</small></div>
+ <div class="v7tile"><span>Modality</span><b>${qual[0]} · ${qual[1]} planets</b><small>${qtext}</small></div></div>
+ <div class="v7elements">${elems.map(([e,n])=>`<span style="--e:${V7_ELEMENTS[e].color}"><i></i>${V7_ELEMENTS[e].name} ${n}</span>`).join('')}<span class="muted">${Object.entries(quality).map(([q,n])=>`${q} ${n}`).join(' · ')}</span></div>
+ <div class="v7insight"><b>In everyday life</b><p>${trans?`The closest contact is ${primary?fmt(primary):'not currently within orb'}. Check the phase: an applying aspect is approaching its exact angle, while a separating aspect has moved past it. Retrograde motion can bring another pass.`:relationship?`The shared chart leans towards ${theme}. ${qtext} Read supportive and difficult contacts together rather than assigning a single relationship score.`:`Your chart emphasises ${theme}. ${qtext} Use this as a practical lens for choices, not a fixed description of your personality.`}</p></div>
+ <div class="v7two"><section><h4>✦ Supportive patterns</h4>${wins.map(aspectCard).join('')||'<p class="small muted">No close flowing planetary contacts at the current orb.</p>'}</section><section><h4>◇ Growth edges</h4>${pressure.map(aspectCard).join('')||'<p class="small muted">No close tense planetary contacts at the current orb.</p>'}</section></div>
+ <h4>Closest planet-to-planet aspects</h4><div class="v7contacts">${sorted.map(aspectCard).join('')||'<p class="small muted">Try widening the orb in the chart controls.</p>'}</div>
+ <p class="tiny muted">Overview excludes angles, nodes, asteroids and other points from the aspect ranking. They remain available in detailed readings and settings.</p></section>`;
+}
+function v7BindOverview(root){root.querySelectorAll('[data-v7key]').forEach(b=>b.addEventListener('click',()=>select({type:'aspect',key:b.dataset.v7key})));}
+const _v7OldRenderDetail=renderDetail;
+renderDetail=function(){if(!state.sel){$('detail').innerHTML=v7Overview();v7BindOverview($('detail'));return;} _v7OldRenderDetail();
+ if(state.sel?.type==='aspect') {const a=CTX?.aspects.find(x=>x.key===state.sel.key);if(a&&v7Phase(a)){const e=document.createElement('div');e.innerHTML=v7PhaseHTML(a);const box=$('detail');box.insertBefore(e.firstElementChild,box.querySelector('.sec')||box.firstChild);}}
+};
+const _v7OldOvHTML=ovHTML;
+ovHTML=function(){return ['natal','transit','comp_transit'].includes(state.mode)?v7Overview():_v7OldOvHTML();};
+const _v7OldOvBind=ovBind;
+ovBind=function(root){if(['natal','transit','comp_transit'].includes(state.mode))v7BindOverview(root);else _v7OldOvBind(root);};
+const _v7OldRenderList=renderList;
+renderList=function(){_v7OldRenderList();if(state.list==='aspects'){$('listBody').querySelectorAll('[data-key]').forEach(el=>{const a=CTX?.aspects.find(x=>x.key===el.dataset.key);if(a&&v7Phase(a))el.insertAdjacentHTML('beforeend',v7PhaseHTML(a));});}};
+const _v7OldRefreshPeople=refreshPeople;
+refreshPeople=function(){_v7OldRefreshPeople();if(!state.personBId){$('nameB').textContent='Choose person B';$('chipB').classList.add('v7choose');}else $('chipB').classList.remove('v7choose');};
+const _v7OldRenderChart=renderChart;
+renderChart=function(resetSel=false){_v7OldRenderChart(resetSel);const a=getPersonA();if(a.id===DEFAULT_PERSON_A&&state.mode==='natal')$('wheelSub').textContent=`${a.date} ${a.time} · birthplace private`;
+ if(state.list==='overview'&&['natal','transit','comp_transit'].includes(state.mode))v7BindOverview($('listBody'));
+};
+const _v7OldRenderProfiles=renderProfilesDirectory;
+renderProfilesDirectory=function(){_v7OldRenderProfiles();$('pList').querySelectorAll('.prow').forEach(row=>{const name=row.querySelector('b')?.textContent;if(name===getPersonA().name&&getPersonA().id===DEFAULT_PERSON_A){const d=row.querySelector('.mono');if(d){const rec=getPersonA();d.textContent=`${rec.date} · ${rec.time} · birthplace private · ${rec.source||''}`;}}});};
+const _v7OldRenderHome=renderHome;
+renderHome=function(){
+  _v7OldRenderHome();
+  const box=$('v-home');
+  if(!state.personBId){
+    box.querySelectorAll('[data-go="synastry"],[data-go="comp_transit"]').forEach(btn=>{
+      btn.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showOnboarding('b');},true);
+      const sp=btn.querySelector('span');if(sp)sp.textContent='Choose person B to compare';
+    });
+  }
+  const a=getPersonA(),ch=buildNatalChartForRecord(a);
+  const sun=ch.bodies.find(x=>x.id==='sun'),moon=ch.bodies.find(x=>x.id==='moon');
+  const hero=box.querySelector('.hero');
+  if(hero&&!box.querySelector('.v7landing')){
+    hero.insertAdjacentHTML('afterend',`<div class="v7landing"><div><div class="kicker">Your astrology at a glance</div><h3 class="serif">${escapeHTML(a.name)}</h3><p>${sun?`Sun in ${getSignObj(sun.lon).name}`:''}${moon?` · Moon in ${getSignObj(moon.lon).name}`:''}</p></div><button type="button" class="btn acc" id="v7Natal">Explore my natal overview →</button></div>`);
+    $('v7Natal').onclick=()=>{state.mode='natal';state.list='overview';goTab('chart',true);};
+  }
+};
+const _v7OldRenderWheel=renderWheel;
+renderWheel=function(){_v7OldRenderWheel();const svg=$('wheel');if(!svg)return;const titles=[...svg.querySelectorAll('title')];titles.forEach(t=>{const s=ZODIAC_SIGNS.find(z=>z.name===t.textContent);if(s){const meta=v7SignMeta(s.code);const p=t.parentNode?.querySelector('path');if(p){p.setAttribute('stroke',meta.el.color);p.setAttribute('stroke-width','1.65');}t.textContent=`${s.name} · ${meta.el.name} · ${meta.mod}`;}});};
+const _v7OldSignChip=signChip;
+signChip=function(code,extra=''){const x=v7SignMeta(code);return `<button class="chip2 v7signchip" data-sign="${code}" style="--sign:${x.el.color};--signbg:${x.el.bg}">${escapeHTML(x.z.name)} <small>${x.el.name} · ${x.mark} ${x.mod}</small>${escapeHTML(extra)}</button>`;};
+const _v7OldSignDetail=signDetailHTML;
+signDetailHTML=function(code){return `<div style="margin:8px 0">${v7SignPill(code)}</div>`+_v7OldSignDetail(code);};
+
+const _v7OldGoTab=goTab;
+goTab=function(t,resetSel){if(t==='chart'&&['synastry','composite','comp_transit'].includes(state.mode)&&!state.personBId){showOnboarding('b');return;} _v7OldGoTab(t,resetSel);};
+const _v7OldSetPerson=setPerson;
+setPerson=function(slot,id){_v7OldSetPerson(slot,id);if(slot==='b'){state.personBId=id;saveBirths();refreshPeople();}};
+
 function boot() {
   loadStorage(); loadSettings();
+  v7PlanetLinesOnly = storageGet('astrotracker_v7_pointlines') !== true;
+  if (!storageGet('astrotracker_v7_person_defaults')) { state.personAId = DEFAULT_PERSON_A; state.personBId = null; state.mode = 'natal'; state.transitSubject = 'a'; storageSet('astrotracker_v7_person_defaults', true); saveBirths(); }
+
   const n = new Date(); state.calYear = n.getFullYear(); state.calMonth = n.getMonth();
   $('tbUnit').value = state.unit;
   populateTZ(); bind();
