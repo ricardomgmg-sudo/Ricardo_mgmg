@@ -304,6 +304,13 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
 .v7toggle{display:flex;align-items:center;gap:9px;padding:12px 8px;font-size:13px;font-weight:600;color:var(--ink2)}
 #listBody .row .v7phase{margin-left:auto;max-width:210px}
 @media(max-width:800px){.v7summarygrid{grid-template-columns:1fr}.v7two{grid-template-columns:1fr}.v7landing{flex-wrap:wrap}#listBody .row .v7phase{max-width:160px}}
+
+.v71summary{display:block;font-size:11.5px;font-weight:400;color:var(--ink2);line-height:1.45;margin-top:4px;white-space:normal;overflow-wrap:anywhere}
+#wheelwrap{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}#v-chart,#v-chart .card,#v-chart .wheelcol{min-width:0;max-width:100%;box-sizing:border-box}
+#wheelbox{flex-shrink:0}
+#listBody .row{min-width:0;align-items:flex-start}
+#listBody .row>span[style*="flex:1"]{min-width:0}
+@media(max-width:700px){#listBody .row{gap:6px}}
 </style>
 </head>
 <body><div id="shareFallback" style="position:relative;z-index:5;margin:12px auto;padding:14px 18px;max-width:900px;background:#fff7e7;color:#352b26;border:1px solid #ddcda8;border-radius:14px;font:15px system-ui"><strong>AstroTracker · Loading your charts</strong><p style="margin:5px 0">WhatsApp previews may block interactive HTML. Save this file to Files and open it in Safari or Chrome. If the app cannot start, this guidance remains visible.</p></div>
@@ -311,7 +318,7 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
 <div class="app">
   <header class="top">
     <div class="toprow">
-      <div class="brand"><i></i>AstroTracker <span class="muted tiny" style="font-weight:600">v7.0</span></div>
+      <div class="brand"><i></i>AstroTracker <span class="muted tiny" style="font-weight:600">v7.1</span></div>
       <div class="devsw" id="devsw" title="Preview on a device"><button data-dev="desk" class="on">🖥 Desktop</button><button data-dev="iphone">📱 iPhone</button><button data-dev="ipad">iPad</button><button data-dev="ipadl">iPad ⟲</button></div>
       <div class="who">
         <button class="chip" id="chipA" title="Change person A"><b style="background:var(--A)">●</b><span id="nameA">—</span></button>
@@ -1917,7 +1924,7 @@ function renderWheel() {
   drawInteractiveRings();
 }
 function applyZoom() {
-  const base = Math.min(560, Math.max(280, ($('wheelwrap').clientWidth || 520) - 4));
+  const base = Math.min(560, Math.max(180, Math.min($('wheelwrap').getBoundingClientRect().width || 520, window.innerWidth-32) - 8));
   const px = Math.round(base * state.zoom / 100);
   $('wheelbox').style.width = px + 'px'; $('wheelbox').style.height = px + 'px';
   $('zRange').value = state.zoom; $('zLbl').textContent = state.zoom + '%';
@@ -4142,6 +4149,45 @@ const _v7OldGoTab=goTab;
 goTab=function(t,resetSel){if(t==='chart'&&['synastry','composite','comp_transit'].includes(state.mode)&&!state.personBId){showOnboarding('b');return;} _v7OldGoTab(t,resetSel);};
 const _v7OldSetPerson=setPerson;
 setPerson=function(slot,id){_v7OldSetPerson(slot,id);if(slot==='b'){state.personBId=id;saveBirths();refreshPeople();}};
+
+
+function v71Summary(a){
+ let kb=null;
+ if(state.mode==='natal')kb=naspFor(a.a.id,a.b.id,a.code);
+ else if(state.mode==='composite')kb=caspFor(a.a.id,a.b.id,a.code);
+ else if(state.mode==='synastry')kb=saspFor(a.a.id,a.b.id,a.code);
+ else if(state.mode==='transit'||state.mode==='comp_transit'){
+  const p=a.a.ring==='outer'?a.a:a.b.ring==='outer'?a.b:null;
+  const q=p===a.a?a.b:a.a;if(p)kb=taspFor(p.id,a.code,q.id);
+ }
+ const text=String(kb?.how||kb?.m||'').trim();
+ const line=text.split(/(?<=[.!?])\s+/)[0]||`${pointInfo(a.a.id).name} and ${pointInfo(a.b.id).name}: ${a.def.name.toLowerCase()} themes interact.`;
+ return line.length>165?line.slice(0,162).replace(/\s+\S*$/,'')+'…':line;
+}
+const _v71RenderList=renderList;
+renderList=function(){_v71RenderList();if(state.list!=='aspects')return;
+ $('listBody').querySelectorAll('[data-key]').forEach(row=>{
+  const a=CTX?.aspects.find(x=>x.key===row.dataset.key);if(!a)return;
+  const content=row.querySelector('[style*="flex:1"]');if(!content)return;
+  const line=document.createElement('span');line.className='v71summary';line.textContent=v71Summary(a);content.appendChild(line);
+ });
+};
+let v71Timer=0,v71Frame=0;
+function v71Reflow(){
+ clearTimeout(v71Timer);cancelAnimationFrame(v71Frame);
+ v71Timer=setTimeout(()=>{v71Frame=requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(state.tab==='chart'){
+   const wrap=$('wheelwrap'),box=$('wheelbox');if(!wrap||!box)return;
+   const width=Math.max(180,Math.floor(Math.min(wrap.getBoundingClientRect().width,window.innerWidth-32)-8));
+   const size=Math.round(Math.min(560,width)*state.zoom/100);
+   box.style.width=size+'px';box.style.height=size+'px';
+  }
+  if(state.tab==='sankey'&&skState.results?.size)skDraw();
+ }));},190);
+}
+window.addEventListener('orientationchange',v71Reflow,{passive:true});
+window.addEventListener('resize',v71Reflow,{passive:true});
+window.visualViewport?.addEventListener('resize',v71Reflow,{passive:true});
 
 function boot() {
   loadStorage(); loadSettings();
