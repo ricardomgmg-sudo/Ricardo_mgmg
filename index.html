@@ -4,9 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>AstroTracker v5.1</title>
+<title>AstroTracker v7.1</title>
+<meta name="description" content="AstroTracker v7.1: natal, transit, synastry and composite charts, a transit calendar, a year-ahead report and relationship scoring for a directory of birth charts." />
+<meta property="og:title" content="AstroTracker v7.1" />
+<meta property="og:description" content="Natal, transit, synastry and composite charts, a transit calendar, a year-ahead report and relationship scoring." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='15'%20fill='%23111215'/%3E%3Cpath%20d='M20%205a11%2011%200%201%200%200%2022%208.5%2011%200%200%201%200-22z'%20fill='%23F3F4F7'/%3E%3C/svg%3E" />
 <style>
-:root{--bg:#F3F4F7;--card:#fff;--line:rgba(17,18,21,.09);--ink:#111215;--ink2:#4B5563;--mute:#8E95A2;--acc:#002FA7;--A:#C2593F;--B:#2B6CB0;--C:#6D28D9;--flow:#1D4ED8;--tension:#D92D20;--adjust:#16A34A;--r:18px;--shadow:0 2px 14px rgba(17,18,21,.05)}
+:root{--bg:#F3F4F7;--card:#fff;--line:rgba(17,18,21,.09);--ink:#111215;--ink2:#4B5563;--mute:#606874;--acc:#002FA7;--A:#C2593F;--B:#2B6CB0;--C:#6D28D9;--flow:#1D4ED8;--tension:#D92D20;--adjust:#16A34A;--r:18px;--shadow:0 2px 14px rgba(17,18,21,.05)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
 button,input,select{font:inherit;color:inherit}
@@ -83,7 +88,7 @@ select.sel,input.inp{padding:8px 10px;border-radius:10px;border:1px solid var(--
 .detail h3{margin:2px 0 4px;font-size:20px;line-height:1.2}
 .kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
 .sec{margin-top:12px;padding:12px;border-radius:14px;background:#F7F8FA;border:1px solid var(--line)}
-.sec h4{margin:0 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.sec h3,.sec h4{margin:0 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .sec p{margin:0;white-space:pre-line}
 .pg{font-family:"Segoe UI Symbol","Apple Symbols","Noto Sans Symbols","Noto Sans Symbols 2","DejaVu Sans",sans-serif;font-size:1.15em;font-weight:600}
 .aspline-txt{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
@@ -147,7 +152,7 @@ body.embedded .devsw{display:none}
 #ysvg text{font-family:inherit}
 .ybar{cursor:pointer}
 .ybar:hover rect{stroke:#111215;stroke-width:1}
-.month-group h4{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.month-group h3,.month-group h4{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
 .yitem{padding:10px 12px;display:grid;grid-template-columns:78px 1fr;gap:10px;border-bottom:1px solid var(--line);cursor:pointer}
 .yitem:hover{background:#FAFAFC}
 /* people */
@@ -311,6 +316,10 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
 #listBody .row{min-width:0;align-items:flex-start}
 #listBody .row>span[style*="flex:1"]{min-width:0}
 @media(max-width:700px){#listBody .row{gap:6px}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.oblist button.row{width:100%;text-align:left;background:#fff;border-width:0 0 1px 0;border-style:solid;border-color:var(--line);font:inherit;color:inherit}
+#pNotice{margin-top:10px;padding:9px 12px;border-radius:12px;background:#FFF7E7;border:1px solid #DDCDA8;color:#352B26;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#pNotice button{font-weight:700;padding:2px 6px}
 </style>
 </head>
 <body><div id="shareFallback" style="position:relative;z-index:5;margin:12px auto;padding:14px 18px;max-width:900px;background:#fff7e7;color:#352b26;border:1px solid #ddcda8;border-radius:14px;font:15px system-ui"><strong>AstroTracker · Loading your charts</strong><p style="margin:5px 0">WhatsApp previews may block interactive HTML. Save this file to Files and open it in Safari or Chrome. If the app cannot start, this guidance remains visible.</p></div>
@@ -318,20 +327,20 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
 <div class="app">
   <header class="top">
     <div class="toprow">
-      <div class="brand"><i></i>AstroTracker <span class="muted tiny" style="font-weight:600">v7.1</span></div>
-      <div class="devsw" id="devsw" title="Preview on a device"><button data-dev="desk" class="on">🖥 Desktop</button><button data-dev="iphone">📱 iPhone</button><button data-dev="ipad">iPad</button><button data-dev="ipadl">iPad ⟲</button></div>
+      <h1 class="sr-only">AstroTracker v7.1</h1><div class="brand"><i></i>AstroTracker <span class="muted tiny" style="font-weight:600">v7.1</span></div>
+      <div class="devsw" id="devsw" title="Preview on a device"><button data-dev="desk" class="on" type="button">🖥 Desktop</button><button data-dev="iphone" type="button">📱 iPhone</button><button data-dev="ipad" type="button">iPad</button><button data-dev="ipadl" type="button">iPad ⟲</button></div>
       <div class="who">
-        <button class="chip" id="chipA" title="Change person A"><b style="background:var(--A)">●</b><span id="nameA">—</span></button>
-        <button class="chip" id="chipB" title="Change person B"><b style="background:var(--B)">■</b><span id="nameB">—</span></button>
+        <button class="chip" id="chipA" title="Change person A" type="button"><b style="background:var(--A)">●</b><span id="nameA">—</span></button>
+        <button class="chip" id="chipB" title="Change person B" type="button"><b style="background:var(--B)">■</b><span id="nameB">—</span></button>
       </div>
     </div>
-    <nav class="tabs" id="tabs">
-      <button class="tab" data-tab="home">☀ Today</button>
-      <button class="tab" data-tab="chart">◎ Chart</button>
-      <button class="tab" data-tab="calendar">☽ Calendar</button>
-      <button class="tab" data-tab="year">⟶ Year ahead</button>
-      <button class="tab" data-tab="people">◉ People</button><button class="tab" data-tab="sankey">⇄ Relationships</button>
-      <button class="tab" data-tab="settings">⚙ Settings</button>
+    <nav class="tabs" id="tabs" aria-label="Main sections">
+      <button class="tab" data-tab="home" type="button">☀ Today</button>
+      <button class="tab" data-tab="chart" type="button">◎ Chart</button>
+      <button class="tab" data-tab="calendar" type="button">☽ Calendar</button>
+      <button class="tab" data-tab="year" type="button">⟶ Year ahead</button>
+      <button class="tab" data-tab="people" type="button">◉ People</button><button class="tab" data-tab="sankey" type="button">⇄ Relationships</button>
+      <button class="tab" data-tab="settings" type="button">⚙ Settings</button>
     </nav>
     <section class="card timebar" id="timebar">
       <div>
@@ -340,14 +349,14 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
       </div>
       <div></div>
       <div class="tb-ctrls">
-        <button class="btn ghost" id="tbNow" title="Back to now">⟲ Now</button>
-        <button class="tb-step" id="tbPrev" aria-label="Step back">‹</button>
+        <button class="btn ghost" id="tbNow" title="Back to now" type="button">⟲ Now</button>
+        <button class="tb-step" id="tbPrev" aria-label="Step back" type="button">‹</button>
         <select class="sel" id="tbUnit" aria-label="Step size">
           <option value="hour">1 hour</option><option value="day" selected>1 day</option><option value="week">1 week</option><option value="month">1 month</option><option value="year">1 year</option>
         </select>
-        <button class="tb-step" id="tbNext" aria-label="Step forward">›</button>
-        <button class="btn ghost" id="tbPlay" title="Animate">▶ Play</button>
-        <button class="btn ghost tb-more" id="tbMore" title="More time controls">⋯</button>
+        <button class="tb-step" id="tbNext" aria-label="Step forward" type="button">›</button>
+        <button class="btn ghost" id="tbPlay" title="Animate" type="button">▶ Play</button>
+        <button class="btn ghost tb-more" id="tbMore" title="More time controls" type="button">⋯</button>
         <input class="inp mono" type="date" id="tbDateIn" min="1800-01-01" max="2199-12-31" aria-label="Date" />
         <input class="inp mono" type="time" id="tbTimeIn" aria-label="Time" />
       </div>
@@ -356,16 +365,17 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
   </header>
 
   <!-- TODAY -->
-  <main id="v-home" class="view"></main>
+  <main id="mainContent">
+  <div id="v-home" class="view"></div>
 
   <!-- CHART -->
-  <main id="v-chart" class="view hidden">
+  <div id="v-chart" class="view hidden">
     <div style="margin-top:12px" class="modes" id="modes">
-      <button data-mode="natal">Natal</button>
-      <button data-mode="transit">Transits</button>
-      <button data-mode="synastry">Synastry</button>
-      <button data-mode="composite">Composite</button>
-      <button data-mode="comp_transit">Composite + Transits</button>
+      <button data-mode="natal" type="button">Natal</button>
+      <button data-mode="transit" type="button">Transits</button>
+      <button data-mode="synastry" type="button">Synastry</button>
+      <button data-mode="composite" type="button">Composite</button>
+      <button data-mode="comp_transit" type="button">Composite + Transits</button>
     </div>
     <div class="grid2">
       <div>
@@ -373,40 +383,40 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
           <div class="wheelhead">
             <div><div class="kicker" id="wheelKicker">Natal chart</div><h2 class="serif" id="wheelTitle">—</h2><div class="tiny muted" id="wheelSub"></div></div>
             <div class="zoom" title="Zoom into the wheel (pinch, Ctrl/⌘ + scroll or double-tap). The page itself never resizes.">
-              <button class="pill" id="wOverview" title="Chart overview: strongest aspects, patterns, shape">☰ Overview</button>
-              <button class="zb" id="zOut" aria-label="Zoom out">−</button>
-              <button class="zb" id="zReset" aria-label="Reset zoom">⟲</button>
-              <button class="zb" id="zIn" aria-label="Zoom in">+</button>
+              <button class="pill" id="wOverview" title="Chart overview: strongest aspects, patterns, shape" type="button">☰ Overview</button>
+              <button class="zb" id="zOut" aria-label="Zoom out" type="button">−</button>
+              <button class="zb" id="zReset" aria-label="Reset zoom" type="button">⟲</button>
+              <button class="zb" id="zIn" aria-label="Zoom in" type="button">+</button>
               <span class="tiny mono muted" id="zLbl">100%</span>
             </div>
           </div>
           <div class="ring-banner" id="ringBanner"></div>
-          <div class="orbbar"><span>Orb</span><input type="range" id="wOrb" min="1" max="10" step="0.5" aria-label="Orb" /><span class="mono" id="wOrbLbl">10°</span><button class="pill" id="wOrbMode" title="Uniform: the slider applies to every aspect. Recommended: also caps each aspect at the orb recommended by Tompkins (e.g. 2° for minor aspects).">Orbs: uniform</button><button class="pill" id="wMinor" title="Include or exclude minor aspects: semi-sextile, semi-square, sesquiquadrate, and every aspect to the Ascendant, MC, nodes, asteroids or Arabic parts. Quincunx counts as major.">Minor aspects ON</button></div>
+          <div class="orbbar"><span>Orb</span><input type="range" id="wOrb" min="1" max="10" step="0.5" aria-label="Orb" /><span class="mono" id="wOrbLbl">10°</span><button class="pill" id="wOrbMode" title="Uniform: the slider applies to every aspect. Recommended: also caps each aspect at the orb recommended by Tompkins (e.g. 2° for minor aspects)." type="button">Orbs: uniform</button><button class="pill" id="wMinor" title="Include or exclude minor aspects: semi-sextile, semi-square, sesquiquadrate, and every aspect to the Ascendant, MC, nodes, asteroids or Arabic parts. Quincunx counts as major." type="button">Minor aspects ON</button></div>
           <div class="wheelwrap" id="wheelwrap"><div class="wheelbox" id="wheelbox"><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Chart wheel"></svg></div></div>
           <div class="legend" id="legend"></div>
           <div class="tiny muted" id="orbNote" style="margin-top:6px"></div>
         </section>
         <section class="card list">
           <div style="padding:12px 12px 0" class="listtabs">
-            <button class="pill on" data-list="planets">Planets &amp; points</button>
-            <button class="pill" data-list="aspects">Aspects</button>
-            <button class="pill" data-list="overview" id="ovTab">Overview</button>
-            <button class="pill" data-list="patterns">Patterns</button>
+            <button class="pill on" data-list="planets" type="button">Planets &amp; points</button>
+            <button class="pill" data-list="aspects" type="button">Aspects</button>
+            <button class="pill" data-list="overview" id="ovTab" type="button">Overview</button>
+            <button class="pill" data-list="patterns" type="button">Patterns</button>
           </div>
           <div id="listBody"></div>
         </section>
       </div>
       <aside class="card detail" id="detail"></aside>
     </div>
-  </main>
+  </div>
 
   <!-- CALENDAR -->
-  <main id="v-calendar" class="view hidden">
+  <div id="v-calendar" class="view hidden">
     <section class="card" style="padding:14px;margin-top:12px">
       <div class="wheelhead">
         <div><div class="kicker">Calendar</div><h2 class="serif" id="calTitle" style="margin:0">—</h2><div class="tiny muted">Each day lists the transits within your chosen orb · ↗ applying (building) · ↘ separating (fading) · ● exact · number = aspects in orb</div></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn ghost" id="calPrev">‹</button><button class="btn ghost" id="calToday">Today</button><button class="btn ghost" id="calNext">›</button>
+          <button class="btn ghost" id="calPrev" type="button">‹</button><button class="btn ghost" id="calToday" type="button">Today</button><button class="btn ghost" id="calNext" type="button">›</button>
         </div>
       </div>
       <div class="calbar" id="calFilters"></div>
@@ -414,32 +424,32 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
       <div class="calgrid" style="margin-top:6px" id="calGrid"></div>
     </section>
     <section class="card list" id="calList"></section>
-  </main>
+  </div>
 
   <!-- YEAR -->
-  <main id="v-year" class="view hidden">
+  <div id="v-year" class="view hidden">
     <section class="card" style="padding:14px;margin-top:12px">
       <div class="wheelhead">
         <div><div class="kicker">Year ahead report</div><h2 class="serif" id="yTitle" style="margin:0">—</h2><div class="tiny muted" id="ySub"></div></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <select class="sel" id="ySubject"><option value="a">Person A</option><option value="b">Person B</option><option value="comp">The relationship (composite)</option></select>
-          <input class="inp mono" type="date" id="yStart" />
+          <select class="sel" id="ySubject" aria-label="Whose year ahead"><option value="a">Person A</option><option value="b">Person B</option><option value="comp">The relationship (composite)</option></select>
+          <input class="inp mono" type="date" id="yStart" aria-label="Start date of the year-ahead report" />
           <label class="pill"><input type="checkbox" id="yFast" /> Fast planets (Sun–Mars)</label>
-          <button class="btn ghost" id="yPrint">⎙ Print / PDF</button>
+          <button class="btn ghost" id="yPrint" type="button">⎙ Print / PDF</button>
         </div>
       </div>
       <div class="chips" id="yPeriod"></div>
       <div class="chips hidden" id="yCustom"><label class="pill">From <input class="inp mono" type="date" id="yFrom" /></label><label class="pill">To <input class="inp mono" type="date" id="yTo" /></label></div>
       <div class="chips" id="yFilters"></div>
-      <div class="orbbar"><span>Orb</span><input type="range" id="yOrb" min="1" max="10" step="0.5" /><span class="mono" id="yOrbLbl">10°</span></div>
+      <div class="orbbar"><span>Orb</span><input type="range" id="yOrb" min="1" max="10" step="0.5" aria-label="Orb" /><span class="mono" id="yOrbLbl">10°</span></div>
       <div class="card ybanner" id="yBanner"></div>
       <div class="ywrap" id="ywrap"><svg id="ysvg"></svg></div>
       <div class="tiny muted" id="yNote" style="margin-top:6px"></div>
     </section>
     <section class="card" style="padding:4px 14px 14px;margin-top:12px" id="yList"></section>
-  </main>
+  </div>
 
-  <main id="v-sankey" class="view hidden"><section class="card sk-wrap">
+  <div id="v-sankey" class="view hidden"><section class="card sk-wrap">
 <div class="kicker">Relationships</div><h2 class="serif" style="margin:2px 0 4px">Composite pair map</h2>
 <p class="muted small" style="margin:0 0 12px">Scores every selected person against every other (many-to-many) using their midpoint composite chart. These are symbolic astrological indicators for exploration, not measures of real compatibility or of anyone's worth.</p>
 <div class="sk-pick">
@@ -454,7 +464,7 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
  <label class="small">Matches per person <select class="sel" id="skTop"><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option><option value="0">All</option></select></label>
  <label class="small">Score by <select class="sel" id="skTheme"><option value="all">Overall</option><option value="attract">Attraction &amp; chemistry</option><option value="safe">Emotional safety</option><option value="talk">Communication</option><option value="commit">Commitment &amp; stability</option><option value="grow">Fun &amp; growth</option><option value="purpose">Shared direction</option><option value="intense">Intensity &amp; change</option></select></label>
  <label class="small">People shown <select class="sel" id="skMax"><option value="8">8</option><option value="15" selected>15</option><option value="25">25</option><option value="40">40</option><option value="0">All</option></select></label>
- <label class="small sk-rng">Minimum score <input type="range" id="skMin" min="0" max="90" step="5" value="0"><b id="skMinLbl" class="mono">0</b></label>
+ <label class="small sk-rng">Minimum score <input type="range" id="skMin" min="0" max="90" step="5" value="0" aria-label="Minimum score"><b id="skMinLbl" class="mono">0</b></label>
  <button type="button" class="pill" id="skReset">Reset focus</button>
 </div>
 <div id="skInsights" class="sk-ins" aria-live="polite"></div>
@@ -462,26 +472,27 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
 <div id="skChart" class="sk-chart"></div>
 <div id="skDetail" aria-live="polite"></div>
 <div id="skRows"></div>
-<details class="sk-how"><summary>How the score works</summary><p class="small ink2"><b>v5.1 Relationship Index.</b> Three independent methods are scored and calibrated on your whole directory so that 50 is a typical pair: <b>composite chart</b> (40% — the relationship as its own chart, Hand), <b>synastry</b> (40% — every contact between one person's planets and the other's, both directions, Sakoian &amp; Acker), and <b>house placements</b> (20% — only when both birth times are known). Conjunctions are scored pair by pair from the books (e.g. Venus–Saturn counts as restrictive, Venus–Jupiter as warm), Saturn tensions are weighted harder, Jupiter tensions softer. Every contact is assigned to one of seven plain-language dimensions. Confidence is High only when both birth times are known; the ±30-minute check shows how robust a result is.</p><p class="small ink2"><b>v4.8:</b> when both birth times are known, the final score blends the aspect score (60%) with a house-placement score (40%): composite planets in relationship houses (1, 4, 5, 7, 10, 11) add points, Saturn/outer planets in sensitive houses subtract, and each person's Sun, Moon, Venus, Mars and Jupiter falling in the other's 1st, 5th, 7th, 8th or 11th house add points. Without birth times the score is aspects only. The full weight table is in the Excel tab 'Pair Scoring Model'. </p><p class="small ink2">For each pair, AstroTracker builds the midpoint composite chart and looks for conjunctions, sextiles, squares, trines and oppositions between Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto and, when both birth times are known, the Ascendant and MC. Each aspect is weighted by how personal the planets are and how exact it is. Trines and sextiles add support; squares and oppositions add tension; conjunctions depend on the planets involved. Outer-planet pairs are skipped because people of the same age share them. Score = 50 + 50 × tanh((support − tension − 3) ÷ 10), calibrated so a typical pair in this directory lands near 50 and roughly 10% score above 75 or below 25. Sun, Mercury and Venus aspects to each other are skipped because they are always close together in a composite. The theme view splits each aspect half to each planet's theme.</p></details>
-</section></main>
+<details class="sk-how"><summary>How the score works</summary><p class="small ink2"><b>v7.1 Relationship Index.</b> Three independent methods are scored and calibrated on your whole directory so that 50 is a typical pair: <b>composite chart</b> (40% — the relationship as its own chart, Hand), <b>synastry</b> (40% — every contact between one person's planets and the other's, both directions, Sakoian &amp; Acker), and <b>house placements</b> (20% — only when both birth times are known). Conjunctions are scored pair by pair from the books (e.g. Venus–Saturn counts as restrictive, Venus–Jupiter as warm), Saturn tensions are weighted harder, Jupiter tensions softer. Every contact is assigned to one of seven plain-language dimensions. Confidence is High only when both birth times are known; the ±30-minute check shows how robust a result is.</p><p class="small ink2">For each pair, AstroTracker builds the midpoint composite chart and looks for conjunctions, sextiles, squares, trines and oppositions between Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto and, when both birth times are known, the Ascendant and MC. Each aspect is weighted by how personal the planets are and how exact it is. Trines and sextiles add support; squares and oppositions add tension; conjunctions depend on the planets involved. Outer-planet pairs are skipped because people of the same age share them. Score = 50 + 50 × tanh((support − tension − 3) ÷ 10), calibrated so a typical pair in this directory lands near 50 and roughly 10% score above 75 or below 25. Sun, Mercury and Venus aspects to each other are skipped because they are always close together in a composite. The theme view splits each aspect half to each planet's theme.</p></details>
+</section></div>
   <!-- PEOPLE -->
-  <main id="v-people" class="view hidden">
+  <div id="v-people" class="view hidden">
     <section class="card" style="padding:14px;margin-top:12px">
       <div class="wheelhead"><div><div class="kicker">People</div><h2 class="serif" style="margin:0">Birth data directory</h2><div class="tiny muted" id="pCount"></div></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" id="pSearch" type="search" placeholder="Search name, city, date…" /><select class="sel" id="pSource"><option value="all">All sources</option><option>Astro.com</option><option>Video</option><option>Custom</option><option>Sample</option></select><button class="btn" id="pAddBtn">+ Add person</button></div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" id="pSearch" type="search" aria-label="Search people" placeholder="Search name, city, date…" /><select class="sel" id="pSource" aria-label="Filter by source"><option value="all">All sources</option><option>Astro.com</option><option>Video</option><option>Custom</option><option>Sample</option></select><button class="btn" id="pAddBtn" type="button">+ Add person</button></div></div>
+      <div id="pNotice" class="hidden" role="status" aria-live="polite"></div>
       <div id="pList" style="margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-height:62vh;overflow-y:auto;background:#fff"></div>
     </section>
     <section class="card hidden" style="padding:14px;margin-top:12px" id="pAdd">
       <h3 style="margin:0 0 10px">Add a birth chart</h3>
       <form class="form" id="addForm" novalidate>
-        <label class="full">Name<input class="inp" id="fName" required maxlength="60" /></label>
+        <label class="full">Name<input type="text" class="inp" id="fName" required maxlength="60" /></label>
         <label>Birth date<input class="inp mono" type="date" id="fDate" required /></label>
         <label>Birth time (local clock)<input class="inp mono" type="time" id="fTime" value="12:00" required /></label>
-        <label class="full">City, country<input class="inp" id="fCity" maxlength="80" placeholder="e.g. Porto, Portugal" /></label>
-        <label>Time zone<input class="inp mono" id="fTz" list="tzList" placeholder="Europe/Lisbon" /></label>
+        <label class="full">City, country<input type="text" class="inp" id="fCity" maxlength="80" placeholder="e.g. Porto, Portugal" /></label>
+        <label>Time zone<input type="text" class="inp mono" id="fTz" list="tzList" placeholder="Europe/Lisbon" /></label>
         <label>Assign as<select class="sel" id="fSlot"><option value="b">Person B</option><option value="a">Person A</option><option value="none">Directory only</option></select></label>
-        <label>Latitude (N +, S −)<input class="inp mono" type="number" step="0.0001" id="fLat" /></label>
-        <label>Longitude (E +, W −)<input class="inp mono" type="number" step="0.0001" id="fLon" /></label>
+        <label>Latitude (N +, S −) · required<input class="inp mono" type="number" step="0.0001" id="fLat" /></label>
+        <label>Longitude (E +, W −) · required<input class="inp mono" type="number" step="0.0001" id="fLon" /></label>
         <div class="full" id="fMsg"></div>
         <div class="full" style="display:flex;gap:8px"><button class="btn" type="submit">Save chart</button><button class="btn ghost" type="button" id="fCancel">Cancel</button></div>
       </form>
@@ -489,13 +500,13 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
       <hr style="border:0;border-top:1px solid var(--line);margin:16px 0" />
       <h3 style="margin:0 0 6px">Import a CSV</h3>
       <div class="tiny ink2">Columns: Name, Date, Time, City, Lat, Lon, Source, TimeZone. Duplicates (same name + date) are skipped.</div>
-      <input type="file" id="csvIn" accept=".csv,.tsv,.txt" style="margin-top:8px" />
+      <input type="file" id="csvIn" aria-label="Import a CSV file" accept=".csv,.tsv,.txt" style="margin-top:8px" />
       <div id="csvMsg" class="small" style="margin-top:6px"></div>
     </section>
-  </main>
+  </div>
 
   <!-- SETTINGS -->
-  <main id="v-settings" class="view hidden">
+  <div id="v-settings" class="view hidden">
     <section class="card" style="padding:16px;margin-top:12px">
       <div class="kicker">Settings</div><h2 class="serif" style="margin:0 0 10px">How charts are calculated</h2>
       <div class="form">
@@ -504,24 +515,25 @@ button.chip2:hover{border-color:rgba(0,47,167,.35)}
         <label class="full" style="display:flex;align-items:center;gap:8px;flex-direction:row"><input type="checkbox" id="sRec" /> Use recommended orbs per aspect (Tompkins) — tighter for sextiles and points.</label>
         <label class="full" style="display:flex;align-items:center;gap:8px;flex-direction:row"><input type="checkbox" id="sMinor" /> Show minor aspects: semi-sextile ⚺, semi-square ∠, sesquiquadrate ⚼, plus every aspect to the Ascendant, MC, nodes, asteroids and Arabic parts. Quincunx ⚻ counts as major.</label>
       </div>
-      <div class="sec" style="margin-top:14px"><h4>Planets &amp; points visibility</h4><p class="small ink2">Hide any point and its associated aspect lines.</p><div class="chips" id="visibilityList"></div></div><div class="sec" style="margin-top:14px"><h4>Arabic parts (lots) on the wheel</h4><p class="small ink2">Calculated sensitive points — tap to add or remove. Tap them on the wheel for their meaning and formula.</p><div class="chips" id="lotList"></div></div>
-      <div class="sec" style="margin-top:14px"><h4>Aspect colours</h4><p class="small ink2">Blue = flowing (trine △, sextile ⚹). Red = intense or tense (conjunction ☌, square □, opposition ☍; semi-square ∠ and sesquiquadrate ⚼ dashed). Green = adjusting (quincunx ⚻ solid — major; semi-sextile ⚺ dashed — minor). Any aspect to a point (Ascendant, MC, nodes, asteroids, Arabic parts) is minor and drawn dashed.</p></div>
+      <div class="sec" style="margin-top:14px"><h3>Planets &amp; points visibility</h3><p class="small ink2">Hide any point and its associated aspect lines.</p><div class="chips" id="visibilityList"></div></div><div class="sec" style="margin-top:14px"><h3>Arabic parts (lots) on the wheel</h3><p class="small ink2">Calculated sensitive points — tap to add or remove. Tap them on the wheel for their meaning and formula.</p><div class="chips" id="lotList"></div></div>
+      <div class="sec" style="margin-top:14px"><h3>Aspect colours</h3><p class="small ink2">Blue = flowing (trine △, sextile ⚹). Red = intense or tense (conjunction ☌, square □, opposition ☍; semi-square ∠ and sesquiquadrate ⚼ dashed). Green = adjusting (quincunx ⚻ solid — major; semi-sextile ⚺ dashed — minor). Any aspect to a point (Ascendant, MC, nodes, asteroids, Arabic parts) is minor and drawn dashed.</p></div>
     </section>
     <section class="card" style="padding:16px;margin-top:12px">
       <h3 style="margin:0 0 8px">Asteroids &amp; extra points on the wheel</h3>
-      <form id="jpl-lookup-form" style="display:flex;gap:8px"><input class="inp" id="jpl-search-input" placeholder="Fetch any asteroid from NASA JPL (e.g. Sappho)…" style="flex:1" /><button class="btn acc" type="submit">Fetch</button></form>
+      <form id="jpl-lookup-form" style="display:flex;gap:8px"><input type="text" class="inp" id="jpl-search-input" aria-label="Asteroid name or number" placeholder="Fetch any asteroid from NASA JPL (e.g. Sappho)…" style="flex:1" /><button class="btn acc" type="submit">Fetch</button></form>
       <div id="jpl-status-msg" class="small ink2" style="margin-top:6px"></div>
       <div id="astList" style="margin-top:8px"></div>
     </section>
-  </main>
+  </div>
+</main>
 </div>
-<nav class="bottomnav" id="bottomnav">
-  <button data-tab="home"><b>☀</b>Today</button><button data-tab="chart"><b>◎</b>Chart</button><button data-tab="calendar"><b>☽</b>Calendar</button><button data-tab="year"><b>⟶</b>Year</button><button data-tab="people"><b>◉</b>People</button><button data-tab="sankey"><b>⇄</b>Links</button><button data-tab="settings"><b>⚙</b>Settings</button>
+<nav class="bottomnav" id="bottomnav" aria-label="Main sections (mobile)">
+  <button data-tab="home" type="button"><b>☀</b>Today</button><button data-tab="chart" type="button"><b>◎</b>Chart</button><button data-tab="calendar" type="button"><b>☽</b>Calendar</button><button data-tab="year" type="button"><b>⟶</b>Year</button><button data-tab="people" type="button"><b>◉</b>People</button><button data-tab="sankey" type="button"><b>⇄</b>Relations</button><button data-tab="settings" type="button"><b>⚙</b>Settings</button>
 </nav>
-<dialog id="dlg"><div class="dlg"><button class="x" id="dlgX" aria-label="Close">✕</button><div id="dlgBody"></div></div></dialog>
-<div class="ob hidden" id="ob"></div>
+<dialog id="dlg" aria-label="Details"><div class="dlg"><button class="x" id="dlgX" aria-label="Close" type="button">✕</button><div id="dlgBody"></div></div></dialog>
+<div class="ob hidden" id="ob" role="dialog" aria-label="Choose a person" aria-modal="true" aria-labelledby="obTitle"></div>
 <span id="header-subtitle" class="hidden"></span>
-<div class="devov hidden" id="devOverlay"><div class="devbar"><b id="devLabel"></b><button data-dev="iphone">📱 iPhone</button><button data-dev="ipad">iPad</button><button data-dev="ipadl">iPad ⟲</button><button data-dev="desk">✕ Close preview</button></div><div id="devWrap"><div id="devFrame"><iframe id="devIframe" title="Device preview"></iframe></div></div></div>
+<div class="devov hidden" id="devOverlay"><div class="devbar"><b id="devLabel"></b><button data-dev="iphone" type="button">📱 iPhone</button><button data-dev="ipad" type="button">iPad</button><button data-dev="ipadl" type="button">iPad ⟲</button><button data-dev="desk" type="button">✕ Close preview</button></div><div id="devWrap"><div id="devFrame"><iframe id="devIframe" title="Device preview"></iframe></div></div></div>
 <script>
 'use strict';
 // =========================================================================
@@ -559,7 +571,7 @@ const DEFAULT_ASTEROIDS = [
   { id: 'psyche', mpc: '16',   name: 'Psyche', color: '#9333EA', motif: 'Soul Integration Through Trials', active: false, epochJD: EPOCH_2026_JUN_09, a: 2.9257205, e: 0.1349325, i: 3.09875, Omega: 149.97540, w: 230.03266, M0: 79.76939 }
 ];
 // Embedded Birth Directory. Times are LOCAL CLOCK times; `tz` (IANA) converts them to UT incl. historical DST / local mean time.
-// Birth Data Compilation.xlsx — 182 rows merged into 142 unique people (astro.com screenshots + app video).
+// Birth Data Compilation.xlsx — 178 source rows merged into 140 unique people (astro.com screenshots + app video).
 // Times are LOCAL clock times; `tz` (IANA) converts to UT incl. historical DST. `note` flags assumptions/conflicts.
 const COMPILED_BIRTH_RECORDS = [
   {"id": "rec_luis_20020110", "name": "Luis", "aka": [], "date": "2002-01-10", "time": "02:30", "timeKnown": true, "city": "Lisbon, Portugal", "lat": 38.7223, "lon": -9.1393, "tz": "Europe/Lisbon", "source": "Astro.com", "rodden": "Compiled", "note": "", "srcRows": 1},
@@ -1199,7 +1211,19 @@ function loadStorage() {
 }
 
 function getPersonA() { return birthRecords.find(r => r.id === state.personAId) || birthRecords[0]; }
-function getPersonB() { return birthRecords.find(r => r.id === state.personBId) || birthRecords[1] || birthRecords[0]; }
+// Person B is only the explicitly chosen person; no silent fallback to another record.
+function hasPersonB() { return !!(state.personBId && birthRecords.some(r => r.id === state.personBId)); }
+function getPersonB() { return hasPersonB() ? birthRecords.find(r => r.id === state.personBId) : null; }
+function syncBDependentState() {
+  if (hasPersonB()) return;
+  let changed = false;
+  if (state.personBId) { state.personBId = null; changed = true; } // B was deleted or is missing
+  if (state.calFilter === 'b' || state.calFilter === 'comp') state.calFilter = 'a';
+  if (state.ySubject === 'b' || state.ySubject === 'comp') { state.ySubject = 'a'; changed = true; }
+  if (state.transitSubject === 'b') state.transitSubject = 'a';
+  if (['synastry', 'composite', 'comp_transit'].includes(state.mode)) { state.mode = 'natal'; changed = true; }
+  if (changed) { try { saveBirths(); saveSettings(); } catch (e) {} }
+}
 function houseSystemName() { return HOUSE_NAMES[state.houseIdx]; }
 function activeAsteroids() { return asteroidCatalog.filter(a => a.active); }
 
@@ -1297,7 +1321,8 @@ function getBodyInfo(id) {
   }
   return { code: 'UNK', name: id, color: '#4B5563', period: '—', motif: 'Unknown point', dignities: null, need: '', gift: '', shadow: '', action: '' };
 }
-function getSignObj(lon) { return ZODIAC_SIGNS[Math.floor(normDeg(lon) / 30) % 12]; }
+// Uses the same arc-minute rounding as formatDegree, so the sign always matches the displayed degree (e.g. 29°59'40" shows 00°00' of the next sign).
+function getSignObj(lon) { const n = normDeg(lon); let i = Math.floor(n / 30); if (Math.round((n - i * 30) * 60) >= 1800) i = (i + 1) % 12; return ZODIAC_SIGNS[i % 12]; }
 function formatDegree(lon) {
   const n = normDeg(lon);
   let signIdx = Math.floor(n / 30), totalMin = Math.round((n - signIdx * 30) * 60);
@@ -1624,11 +1649,15 @@ function importSummary(res, label) {
   if (res.estimated) bits.push(`<span class="text-amber-700">${res.estimated} without a known time zone (LMT estimated — add a TimeZone column)</span>`);
   return bits.join(' · ');
 }
+// NASA JPL SBDB (ssd-api.jpl.nasa.gov) and Horizons send no Access-Control-Allow-Origin header, so browsers block
+// the lookup from this page (checked 16 Dec 2026). Set to true to restore the online lookup if that changes or a proxy is added.
+const JPL_LOOKUP_ENABLED = false;
 async function onJplLookup(e) {
   e.preventDefault();
   const q = $('jpl-search-input').value.trim();
   const status = $('jpl-status-msg');
   if (!q) { status.textContent = 'Type an asteroid name or number first.'; return; }
+  if (!JPL_LOOKUP_ENABLED) { status.textContent = 'Online lookup from NASA JPL is not available here: NASA’s API does not allow requests from web pages like this one (browser CORS restriction). Nothing was added. You can still add the built-in asteroids and points listed below.'; return; }
   status.textContent = `Querying NASA JPL SBDB for "${q}"...`;
   try {
     const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 15000);
@@ -2119,7 +2148,7 @@ function renderList() {
 function renderChart(resetSel = false) {
   if (resetSel) { state.sel = null; state.list = 'overview'; }
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === state.mode));
-  const A = getPersonA(), B = getPersonB();
+  const A = getPersonA(), B = getPersonB() || { name: '' };
   const titles = {
     natal: ['Natal chart', A.name, `${A.date} ${A.time} · ${A.id===DEFAULT_PERSON_A ? 'birthplace private' : A.city}`],
     transit: ['Transits — the sky now vs. birth chart', `${getTransitSubject().name} + today's sky`, 'Inner ring: birth chart · Outer ring: planets at the date in the time bar'],
@@ -2131,7 +2160,7 @@ function renderChart(resetSel = false) {
   const rb = $('ringBanner');
   if (state.mode === 'synastry') rb.innerHTML = `<span class="tag" style="background:#FDEDE8;color:var(--A)">● ${escapeHTML(A.name)}</span><span class="tag" style="background:#E8F0FA;color:var(--B)">■ ${escapeHTML(B.name)}</span>` +
     ['both', 'a', 'b'].map(f => `<button class="pill${state.synFilter === f ? ' on' : ''}" data-syn="${f}">${f === 'both' ? 'Both' : f === 'a' ? 'Only ●' : 'Only ■'}</button>`).join('');
-  else if (state.mode === 'transit') rb.innerHTML = `<span class="tag" style="background:#FDEDE8;color:var(--A)">Birth chart of</span>` + ['a', 'b'].map(f => `<button class="pill${state.transitSubject === f ? ' on' : ''}" data-subj="${f}">${escapeHTML((f === 'a' ? A : B).name)}</button>`).join('');
+  else if (state.mode === 'transit') rb.innerHTML = !hasPersonB() ? '' : `<span class="tag" style="background:#FDEDE8;color:var(--A)">Birth chart of</span>` + ['a', 'b'].map(f => `<button class="pill${state.transitSubject === f ? ' on' : ''}" data-subj="${f}">${escapeHTML((f === 'a' ? A : B).name)}</button>`).join('');
   else if (state.mode === 'comp_transit') rb.innerHTML = `<span class="tag" style="background:#EDE4FF;color:var(--C)">◈ Relationship (inner)</span><span class="tag" style="background:#E6EBF8;color:var(--acc)">✦ Sky at ${fmtDate(getActiveTransitDate().getTime())} (outer)</span>`;
   else rb.innerHTML = '';
   rb.querySelectorAll('[data-syn]').forEach(b => b.addEventListener('click', () => { state.synFilter = b.dataset.syn; renderChart(true); }));
@@ -2329,7 +2358,7 @@ function renderHome() {
     <div class="quick">
       <button data-go="natal"><b>◎ My birth chart</b><span>${escapeHTML(A.name)} — who you are</span></button>
       <button data-go="transit"><b>✦ My transits now</b><span>What the sky is doing to your chart</span></button>
-      <button data-go="synastry"><b>● ■ Us two</b><span>${escapeHTML(A.name)} &amp; ${escapeHTML(B.name)}</span></button>
+      <button data-go="synastry"><b>● ■ Us two</b><span>${escapeHTML(A.name)} &amp; ${escapeHTML(B ? B.name : 'Choose person B')}</span></button>
       <button data-go="comp_transit"><b>◈ Relationship weather</b><span>Composite + today's sky</span></button>
       <button data-go="year"><b>⟶ Year ahead</b><span>Every aspect coming in the next 12 months</span></button>
     </div>
@@ -2360,7 +2389,7 @@ function renderCalendar() {
   $('calFilters').innerHTML = filters.map(([k, l]) => `<button class="pill${state.calFilter === k ? ' on' : ''}" data-f="${k}">${escapeHTML(l)}</button>`).join('');
   $('calFilters').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { state.calFilter = b.dataset.f; renderCalendar(); }));
   const lun = lunations(start, end);
-  const subs = state.calFilter === 'all' ? ['a', 'b', 'comp'] : ['a', 'b', 'comp'].includes(state.calFilter) ? [state.calFilter] : [];
+  const subs = state.calFilter === 'all' ? (hasPersonB() ? ['a', 'b', 'comp'] : ['a']) : ['a', 'b', 'comp'].includes(state.calFilter) ? [state.calFilter] : [];
   const evs = []; subs.forEach(s => computeTransitEvents(s, start, days, [...FAST, ...SLOW], false).forEach(e => evs.push(e)));
   evs.sort((a, b) => a.start - b.start);
   $('calHead').innerHTML = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => `<div class="calhead">${d}</div>`).join('');
@@ -2399,7 +2428,8 @@ function renderYear() {
   if (!state.yFams) state.yFams = ['flow', 'merge', 'tension', 'adjust'];
   if (!state.yKinds) state.yKinds = ['major', 'minor'];
   if (!Array.isArray(state.yMonths)) state.yMonths = [];
-  $('ySubject').options[0].text = '● ' + A.name; $('ySubject').options[1].text = '■ ' + B.name;
+  $('ySubject').options[0].text = '● ' + A.name; $('ySubject').options[1].text = '■ ' + (B ? B.name : '');
+  $('ySubject').options[1].hidden = $('ySubject').options[1].disabled = !hasPersonB(); $('ySubject').options[2].hidden = $('ySubject').options[2].disabled = !hasPersonB();
   $('ySubject').value = state.ySubject; $('yFast').checked = state.yFast;
   const W0 = yearWindow();
   $('yStart').value = new Date(state.yStart).toISOString().slice(0, 10);
@@ -2494,7 +2524,7 @@ function renderYear() {
   const groups = {};
   items.forEach(it => { const d = new Date(it.ms), k = `${d.getUTCFullYear()}-${String(d.getUTCMonth()).padStart(2, '0')}`; (groups[k] = groups[k] || []).push(it); });
   const natalLbl = state.ySubject === 'comp' ? 'composite' : 'natal';
-  $('yList').innerHTML = Object.keys(groups).sort().map(k => { const [yy2, mm] = k.split('-').map(Number); return `<div class="month-group"><h4>${MONTHS_L[mm]} ${yy2} · ${groups[k].length}</h4>${groups[k].map(it => {
+  $('yList').innerHTML = Object.keys(groups).sort().map(k => { const [yy2, mm] = k.split('-').map(Number); return `<div class="month-group"><h3>${MONTHS_L[mm]} ${yy2} · ${groups[k].length}</h3>${groups[k].map(it => {
     if (it.l) return `<div class="yitem" data-yl="${lun.indexOf(it.l)}"><span class="mono small">${fmtDate(it.ms).split(' ').slice(0, 2).join(' ')}</span><span><b>${it.l.type === 'new' ? '🌑 New' : '🌕 Full'} Moon in ${getSignObj(it.l.lon).name}</b> <span class="tiny muted">${it.l.type === 'new' ? 'fresh start' : 'culmination'} · your house ${getHouseNumber(it.l.lon, chartFor(state.ySubject).cusps)}</span></span></div>`;
     const t = eventText(it.e);
     return `<div class="yitem" data-ye="${all.indexOf(it.e)}"><span class="mono small">${fmtDate(it.ms).split(' ').slice(0, 2).join(' ')}</span><span>${aspLine(it.e.p, it.e.code, it.e.target, ['transit', natalLbl])} <b>${escapeHTML(t.title)}</b>${it.e.minor ? ' <span class="tiny muted">· minor</span>' : ''}<br><span class="tiny muted">Active ${fmtDate(it.e.start)} → ${fmtDate(it.e.end)}${it.e.exacts.length ? ' · exact ' + it.e.exacts.map(z => fmtDate(z)).join(', ') : ''}</span><br><span class="small ink2">${escapeHTML(t.summary)}</span></span></div>`;
@@ -2504,6 +2534,12 @@ function renderYear() {
 }
 
 // ---------- PEOPLE ----------
+function showPeopleNotice(msg) {
+  const n = $('pNotice'); if (!n) return;
+  n.innerHTML = `<span>${escapeHTML(msg)}</span><button type="button" aria-label="Dismiss notice">✕</button>`;
+  n.classList.remove('hidden');
+  n.querySelector('button').onclick = () => n.classList.add('hidden');
+}
 function renderProfilesDirectory() {
   const q = ($('pSearch').value || '').trim().toLowerCase(), src = $('pSource').value;
   const list = birthRecords.filter(r => (src === 'all' || r.source === src) && (!q || r.name.toLowerCase().includes(q) || (r.aka || []).some(a => a.toLowerCase().includes(q)) || (r.city || '').toLowerCase().includes(q) || r.date.includes(q))).sort(byName);
@@ -2514,10 +2550,13 @@ function renderProfilesDirectory() {
   $('pList').querySelectorAll('[data-b]').forEach(b => b.addEventListener('click', () => setPerson('b', b.dataset.b)));
   $('pList').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.c !== '1') { b.dataset.c = '1'; b.textContent = 'Delete?'; return; }
+    const delName = (birthRecords.find(r => r.id === b.dataset.del) || {}).name || 'This person';
+    const wasA = state.personAId === b.dataset.del;
     deletedBirthIds.add(b.dataset.del);birthRecords = birthRecords.filter(r => r.id !== b.dataset.del);
-    if (state.personAId === b.dataset.del) state.personAId = birthRecords[0]?.id || null;
-    if (state.personBId === b.dataset.del) state.personBId = birthRecords[1]?.id || birthRecords[0]?.id || null;
+    if (wasA) state.personAId = birthRecords[0]?.id || null;
+    if (state.personBId === b.dataset.del) state.personBId = null;
     clearCaches(); eventCache.clear(); saveBirths(); renderProfilesDirectory(); refreshPeople();
+    if (wasA) showPeopleNotice(`${delName} was deleted. ${birthRecords[0] ? birthRecords[0].name + ' is now selected as Person A ●.' : 'No people remain.'}`);
   }));
 }
 function setPerson(slot, id) {
@@ -2525,7 +2564,7 @@ function setPerson(slot, id) {
   clearCaches(); eventCache.clear(); saveBirths(); state.sel = null; refreshPeople();
   if (state.tab === 'people') renderProfilesDirectory();
 }
-function refreshPeople() { $('nameA').textContent = getPersonA().name; $('nameB').textContent = state.personBId ? getPersonB().name : 'Choose person B'; }
+function refreshPeople() { syncBDependentState(); $('nameA').textContent = getPersonA().name; $('nameB').textContent = state.personBId ? getPersonB().name : 'Choose person B'; }
 function onAdd(e) {
   e.preventDefault();
   const fail = t => { $('fMsg').innerHTML = `<span style="color:#B91C1C;font-weight:600">${escapeHTML(t)}</span>`; };
@@ -2537,10 +2576,12 @@ function onAdd(e) {
   if (!isValidTimeZone(tz)) return fail('Time zone not recognised — pick one from the list, e.g. Europe/Lisbon.');
   if (!Number.isFinite(lat) || Math.abs(lat) >= 90) return fail('Latitude must be between −89.9 and 89.9.');
   if (!Number.isFinite(lon) || Math.abs(lon) > 180) return fail('Longitude must be between −180 and 180.');
+  const dupKey = `${name.toLowerCase()}|${date}`;
+  if (birthRecords.some(r => `${String(r.name).toLowerCase()}|${r.date}` === dupKey)) return fail(`${name} (${date}) is already in the directory — duplicate not added.`);
   const rec = { id: `rec_custom_${Date.now().toString(36)}`, name, date, time, city: city || 'Unknown', lat, lon, tz, source: 'Custom', rodden: 'Custom' };
   birthRecords.unshift(rec);
   const slot = $('fSlot').value; if (slot !== 'none') setPerson(slot, rec.id); else saveBirths();
-  $('addForm').reset(); $('fTime').value = '12:00'; $('fMsg').innerHTML = `<span style="color:#047857;font-weight:600">Saved ${escapeHTML(name)}.</span>`;
+  $('addForm').reset(); $('fTime').value = '12:00'; $('fTz').value = tz; $('fMsg').innerHTML = `<span style="color:#047857;font-weight:600">Saved ${escapeHTML(name)}.</span>`;
   renderProfilesDirectory();
 }
 
@@ -2561,32 +2602,76 @@ function renderSettings() { renderVisibility();
 }
 
 // ---------- Onboarding (first-run journey) ----------
+let obReturnFocus = null, obKeyHandler = null;
+function obFocusables(ob) {
+  return [...ob.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [href]')].filter(el => el.offsetParent !== null || el === document.activeElement);
+}
+function closeOnboarding() {
+  const ob = $('ob');
+  if (ob.classList.contains('hidden')) return;
+  ob.classList.add('hidden');
+  document.querySelectorAll('[data-ob-inert]').forEach(el => { el.inert = false; el.removeAttribute('data-ob-inert'); });
+  if (obKeyHandler) { document.removeEventListener('keydown', obKeyHandler, true); obKeyHandler = null; }
+  const back = obReturnFocus; obReturnFocus = null;
+  if (back && document.contains(back) && typeof back.focus === 'function') back.focus();
+}
 function showOnboarding(slotOnly) {
-  const ob = $('ob'); ob.classList.remove('hidden');
+  const ob = $('ob');
+  const wasOpen = !ob.classList.contains('hidden');
+  if (!wasOpen) obReturnFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+  ob.classList.remove('hidden');
+  ob.setAttribute('role', 'dialog'); ob.setAttribute('aria-modal', 'true'); ob.setAttribute('aria-labelledby', 'obTitle');
+  [...document.body.children].forEach(el => { if (el !== ob && el.id !== 'shareFallback' && !el.inert) { el.inert = true; el.setAttribute('data-ob-inert', '1'); } });
   let pickA = state.personAId, pickB = state.personBId, step = slotOnly === 'b' ? 'b' : 'a';
-  const draw = () => {
+  const draw = (focusSel) => {
     const isA = step === 'a', cur = isA ? pickA : pickB;
     ob.innerHTML = `<div class="card"><div class="kicker">${slotOnly ? 'Change person' : `Welcome · step ${isA ? 1 : 2} of 2`}</div>
-      <h2 class="serif" style="margin:4px 0">${isA ? 'Whose chart is this?' : 'Who do you want to compare with?'}</h2>
+      <h2 class="serif" id="obTitle" style="margin:4px 0">${isA ? 'Whose chart is this?' : 'Who do you want to compare with?'}</h2>
       <p class="ink2 small" style="margin:0">${isA ? 'Pick yourself (Person A ●). You can change this any time from the top bar.' : 'Pick a partner, friend or family member (Person B ■) for synastry and relationship charts.'}</p>
-      <input class="inp" id="obQ" type="search" placeholder="Search ${birthRecords.length} people…" style="width:100%;margin-top:10px" />
-      <div class="oblist${isA ? '' : ' b'}" id="obList"></div>
-      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">${!isA && !slotOnly ? '<button class="btn ghost" id="obBack">Back</button>' : ''}${slotOnly ? '<button class="btn ghost" id="obCancel">Cancel</button>' : ''}<button class="btn" id="obNext">${isA && !slotOnly ? 'Next →' : 'Done'}</button></div></div>`;
-    const fill = () => {
+      <input class="inp" id="obQ" type="search" aria-label="Search people" placeholder="Search ${birthRecords.length} people…" style="width:100%;margin-top:10px" />
+      <div class="oblist${isA ? '' : ' b'}" id="obList" role="group" aria-label="People"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">${!isA && !slotOnly ? '<button type="button" class="btn ghost" id="obBack">Back</button>' : ''}${slotOnly ? '<button type="button" class="btn ghost" id="obCancel">Cancel</button>' : ''}<button type="button" class="btn" id="obNext">${isA && !slotOnly ? 'Next →' : 'Done'}</button></div></div>`;
+    const fill = (refocusId) => {
       const q = $('obQ').value.trim().toLowerCase();
       const list = birthRecords.filter(r => !q || r.name.toLowerCase().includes(q) || (r.aka || []).some(a => a.toLowerCase().includes(q)) || (r.city || '').toLowerCase().includes(q)).sort(byName).slice(0, 200);
-      $('obList').innerHTML = list.map(r => `<div class="row${r.id === (isA ? pickA : pickB) ? ' on' : ''}" data-id="${r.id}"><span style="flex:1"><b>${escapeHTML(r.name)}</b> <span class="tiny muted">${escapeHTML(r.date)} · ${escapeHTML(r.city)}</span></span>${r.id === (isA ? pickA : pickB) ? '✓' : ''}</div>`).join('');
-      $('obList').querySelectorAll('[data-id]').forEach(rw => rw.addEventListener('click', () => { if (isA) pickA = rw.dataset.id; else pickB = rw.dataset.id; fill(); }));
+      $('obList').innerHTML = list.map(r => { const on = r.id === (isA ? pickA : pickB); return `<button type="button" class="row${on ? ' on' : ''}" data-id="${r.id}" aria-pressed="${on}"><span style="flex:1"><b>${escapeHTML(r.name)}</b> <span class="tiny muted">${escapeHTML(r.date)} · ${escapeHTML(r.city)}</span></span>${on ? '<span aria-hidden="true">✓</span>' : ''}</button>`; }).join('') || '<div class="row muted">No matches.</div>';
+      $('obList').querySelectorAll('[data-id]').forEach(rw => rw.addEventListener('click', () => { if (isA) pickA = rw.dataset.id; else pickB = rw.dataset.id; fill(rw.dataset.id); }));
+      if (refocusId) { const again = $('obList').querySelector(`[data-id="${CSS.escape(refocusId)}"]`); if (again) again.focus(); }
     };
-    $('obQ').addEventListener('input', fill); fill();
+    $('obQ').addEventListener('input', () => fill()); fill();
+    $('obQ').addEventListener('keydown', e => { if (e.key === 'ArrowDown') { const first = $('obList').querySelector('[data-id]'); if (first) { e.preventDefault(); first.focus(); } } });
+    $('obList').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const rows = [...$('obList').querySelectorAll('[data-id]')], i = rows.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      const j = e.key === 'ArrowDown' ? Math.min(rows.length - 1, i + 1) : i - 1;
+      if (j < 0) $('obQ').focus(); else rows[j].focus();
+    });
     $('obNext').onclick = () => {
-      if (isA && !slotOnly) { step = 'b'; return draw(); }
-      setPerson('a', pickA); setPerson('b', pickB); state.onboarded = true; saveSettings(); ob.classList.add('hidden'); render();
+      if (isA && !slotOnly) { step = 'b'; return draw('#obQ'); }
+      setPerson('a', pickA); setPerson('b', pickB); state.onboarded = true; saveSettings(); closeOnboarding(); render();
     };
-    const back = $('obBack'); if (back) back.onclick = () => { step = 'a'; draw(); };
-    const cancel = $('obCancel'); if (cancel) cancel.onclick = () => ob.classList.add('hidden');
+    const back = $('obBack'); if (back) back.onclick = () => { step = 'a'; draw('#obQ'); };
+    const cancel = $('obCancel'); if (cancel) cancel.onclick = () => closeOnboarding();
+    const f = focusSel ? ob.querySelector(focusSel) : null;
+    (f || $('obQ')).focus();
   };
-  draw();
+  if (!obKeyHandler) {
+    obKeyHandler = e => {
+      if (ob.classList.contains('hidden')) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeOnboarding(); return; }
+      if (e.key !== 'Tab') return;
+      const f = obFocusables(ob);
+      if (!f.length) { e.preventDefault(); return; }
+      const first = f[0], last = f[f.length - 1], act = document.activeElement;
+      if (!ob.contains(act)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (e.shiftKey && act === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && act === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', obKeyHandler, true);
+  }
+  draw(wasOpen ? null : '#obQ');
 }
 
 // =========================================================================
@@ -3939,7 +4024,7 @@ function renderCalendar() {
   if (state.calDay == null && now.getFullYear() === y && now.getMonth() === m) state.calDay = now.getDate();
   $('calTitle').textContent = `${MONTHS_L[m]} ${y}`;
   const A = getPersonA(), B = getPersonB();
-  const filters = [['a', '● ' + A.name], ['b', '■ ' + B.name], ['comp', '◈ Relationship'], ['all', 'Everyone'], ['lunar', 'Moons only']];
+  const filters = [['a', '● ' + A.name]].concat(hasPersonB() ? [['b', '■ ' + B.name], ['comp', '◈ Relationship']] : []).concat([['all', hasPersonB() ? 'Everyone' : 'Everyone (● ' + A.name + ' + moons)'], ['lunar', 'Moons only']]);
   if (!filters.some(f => f[0] === state.calFilter)) state.calFilter = 'a';
   const orbOpts = [['0.5', 'Exact (±0.5°)'], ['1', '±1°'], ['2', '±2°'], ['3', '±3°'], ['rec', 'Recommended']];
   $('calFilters').innerHTML = `<div class="seg">${filters.map(([k, l]) => `<button type="button" class="pill${state.calFilter === k ? ' on' : ''}" data-f="${k}">${escapeHTML(l)}</button>`).join('')}</div>
@@ -3947,7 +4032,7 @@ function renderCalendar() {
   $('calFilters').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { state.calFilter = b.dataset.f; renderCalendar(); }));
   $('calOrbSel').onchange = e => { state.calOrb = e.target.value === 'rec' ? 'rec' : +e.target.value; saveSettings(); renderCalendar(); };
   const lun = lunations(start, end);
-  const subs = state.calFilter === 'all' ? ['a', 'b', 'comp'] : ['a', 'b', 'comp'].includes(state.calFilter) ? [state.calFilter] : [];
+  const subs = state.calFilter === 'all' ? (hasPersonB() ? ['a', 'b', 'comp'] : ['a']) : ['a', 'b', 'comp'].includes(state.calFilter) ? [state.calFilter] : [];
   const exactEv = []; subs.forEach(s => computeTransitEvents(s, start, days, CAL_PLANETS, false).forEach(e => exactEv.push(e)));
   const subColor = { a: 'var(--A)', b: 'var(--B)', comp: 'var(--C)' };
   $('calHead').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<div class="calhead">${d}</div>`).join('');
@@ -3963,8 +4048,8 @@ function renderCalendar() {
     const ex = exactEv.filter(e => e.start >= ds && e.start < de);
     const today = now.getFullYear() === y && now.getMonth() === m && now.getDate() === d;
     const heat = Math.min(1, act.length / 14);
-    cells.push(`<button type="button" class="day${today ? ' today' : ''}${state.calDay === d ? ' selday' : ''}" data-d="${d}" style="--heat:${heat.toFixed(2)}" aria-label="${d} ${MONTHS_L[m]}: ${act.length} aspects in orb, ${ex.length} exact">
-      <span class="dtop"><span class="n">${d}</span>${act.length ? `<span class="cnt" title="Aspects within orb">${act.length}</span>` : ''}</span>
+    cells.push(`<button type="button" class="day${today ? ' today' : ''}${state.calDay === d ? ' selday' : ''}" data-d="${d}" style="--heat:${heat.toFixed(2)}">
+      <span class="sr-only">${d} ${MONTHS_L[m]}: ${act.length} aspects in orb, ${ex.length} exact. </span><span class="dtop"><span class="n">${d}</span>${act.length ? `<span class="cnt" title="Aspects within orb">${act.length}</span>` : ''}</span>
       ${L.map(l => `<span class="lun">${l.type === 'new' ? '🌑' : '🌕'} ${getSignObj(l.lon).name}</span>`).join('')}
       ${act.slice(0, 3).map(x => `<span class="ev${x.exact ? ' exact' : ''}"><span class="dot" style="background:${subColor[x.subject]}"></span>${glyphSpan(x.p)}${aspSym(x.code, x.def.color, 11)}${glyphSpan(x.target)} <span class="mono">${x.orb.toFixed(1)}°</span><span class="arr">${x.exact ? '●' : x.applying ? '↗' : '↘'}</span></span>`).join('')}
       ${act.length > 3 ? `<span class="ev muted">+${act.length - 3} more</span>` : ''}</button>`);
@@ -4141,7 +4226,7 @@ renderHome=function(){
 const _v7OldRenderWheel=renderWheel;
 renderWheel=function(){_v7OldRenderWheel();const svg=$('wheel');if(!svg)return;const titles=[...svg.querySelectorAll('title')];titles.forEach(t=>{const s=ZODIAC_SIGNS.find(z=>z.name===t.textContent);if(s){const meta=v7SignMeta(s.code);const p=t.parentNode?.querySelector('path');if(p){p.setAttribute('stroke',meta.el.color);p.setAttribute('stroke-width','1.65');}t.textContent=`${s.name} · ${meta.el.name} · ${meta.mod}`;}});};
 const _v7OldSignChip=signChip;
-signChip=function(code,extra=''){const x=v7SignMeta(code);return `<button class="chip2 v7signchip" data-sign="${code}" style="--sign:${x.el.color};--signbg:${x.el.bg}">${escapeHTML(x.z.name)} <small>${x.el.name} · ${x.mark} ${x.mod}</small>${escapeHTML(extra)}</button>`;};
+signChip=function(code,extra=''){const x=v7SignMeta(code);return `<button class="chip2 v7signchip" data-sign="${code}" style="--sign:${x.el.color};--signbg:${x.el.bg}">${escapeHTML(x.z.name)} <small>${x.el.name} · ${x.mark} ${x.mod}</small>${String(extra).replace(/^[\s·]+/, '') === x.el.name ? '' : escapeHTML(extra)}</button>`;};
 const _v7OldSignDetail=signDetailHTML;
 signDetailHTML=function(code){return `<div style="margin:8px 0">${v7SignPill(code)}</div>`+_v7OldSignDetail(code);};
 
@@ -4201,7 +4286,7 @@ function boot() {
   refreshTime();
   setInterval(() => { if (state.liveClock && !state.playing) { const t = Date.now(); $('tbDate').textContent = fmtDate(t, true); if (state.tab === 'chart' && (state.mode === 'transit' || state.mode === 'comp_transit') && t % 60000 < 1100) renderChart(false); } }, 1000);
   if (!state.onboarded) showOnboarding();
-  window.__astroReady = true; window.__astroVersion = '6.0';
+  window.__astroReady = true; window.__astroVersion = '7.1';
   const fb=document.getElementById("shareFallback");if(fb){const content=document.querySelector('#v-home');if(content && content.textContent.trim().length>80)fb.style.display="none";else fb.innerHTML='<strong>AstroTracker needs a full browser</strong><p>Save this HTML file and open it in Safari or Chrome. The embedded preview has not displayed the chart content.</p>';}
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
